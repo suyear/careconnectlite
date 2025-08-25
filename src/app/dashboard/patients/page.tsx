@@ -1,3 +1,4 @@
+
 'use client'
 
 import { Button } from "@/components/ui/button";
@@ -9,12 +10,21 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PlusCircle, QrCode, MessageSquare, MoreVertical, Search, Upload } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+
+const doctors = [
+  { id: "dr-carter", name: "艾米丽·卡特博士" },
+  { id: "dr-adams", name: "本·亚当斯博士" },
+  { id: "dr-davis", name: "克洛伊·戴维斯博士" },
+  { id: "dr-admin", name: "管理员医生" },
+];
 
 const patients = [
-  { name: "张三", age: 45, condition: "高血压", lastVisit: "2023-10-15", avatar: "https://placehold.co/40x40.png" },
-  { name: "李四", age: 62, condition: "2型糖尿病", lastVisit: "2023-10-20", avatar: "https://placehold.co/40x40.png" },
-  { name: "王五", age: 58, condition: "心律失常", lastVisit: "2023-09-30", avatar: "https://placehold.co/40x40.png" },
-  { name: "赵六", age: 71, condition: "术后恢复", lastVisit: "2023-10-22", avatar: "https://placehold.co/40x40.png" },
+  { name: "张三", age: 45, condition: "高血压", lastVisit: "2023-10-15", avatar: "https://placehold.co/40x40.png", doctors: ["艾米丽·卡特博士"] },
+  { name: "李四", age: 62, condition: "2型糖尿病", lastVisit: "2023-10-20", avatar: "https://placehold.co/40x40.png", doctors: ["本·亚当斯博士"] },
+  { name: "王五", age: 58, condition: "心律失常", lastVisit: "2023-09-30", avatar: "https://placehold.co/40x40.png", doctors: ["艾米丽·卡特博士", "克洛伊·戴维斯博士"] },
+  { name: "赵六", age: 71, condition: "术后恢复", lastVisit: "2023-10-22", avatar: "https://placehold.co/40x40.png", doctors: ["克洛伊·戴维斯博士"] },
 ];
 
 export default function PatientsPage() {
@@ -63,6 +73,19 @@ export default function PatientsPage() {
                     <Input id="condition" placeholder="高血压" />
                   </div>
                 </div>
+                 <div className="space-y-2">
+                  <Label>关联医生</Label>
+                  <Card className="p-4 bg-muted/50 max-h-40 overflow-y-auto">
+                    <div className="space-y-3">
+                      {doctors.map((doctor) => (
+                        <div key={doctor.id} className="flex items-center space-x-2">
+                          <Checkbox id={doctor.id} />
+                          <Label htmlFor={doctor.id} className="font-normal">{doctor.name}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </Card>
+                </div>
                 <DialogFooter>
                   <Button type="submit" className="mt-4">保存患者</Button>
                 </DialogFooter>
@@ -98,6 +121,7 @@ export default function PatientsPage() {
             <TableRow>
               <TableHead>患者</TableHead>
               <TableHead>状况</TableHead>
+              <TableHead>关联医生</TableHead>
               <TableHead>上次就诊</TableHead>
               <TableHead className="text-right">操作</TableHead>
             </TableRow>
@@ -118,6 +142,11 @@ export default function PatientsPage() {
                   </div>
                 </TableCell>
                 <TableCell>{patient.condition}</TableCell>
+                <TableCell>
+                  <div className="flex flex-wrap gap-1">
+                    {patient.doctors.map(doc => <Badge key={doc} variant="secondary">{doc}</Badge>)}
+                  </div>
+                </TableCell>
                 <TableCell>{patient.lastVisit}</TableCell>
                 <TableCell className="text-right">
                   <Button variant="ghost" size="icon">
