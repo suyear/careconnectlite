@@ -93,9 +93,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {getPageTitle()}
             </h1>
           </div>
-          <Link href="/" passHref>
-            <Button variant="outline" size="sm">Logout</Button>
-          </Link>
         </header>
         <main className="flex-1 overflow-auto p-4 sm:p-6">
             <div className="fade-in">{children}</div>
