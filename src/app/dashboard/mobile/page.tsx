@@ -186,7 +186,7 @@ const KnowledgePage = () => (
         </div>
         <div className="space-y-4">
             {articles.map((article, i) => (
-                 <Link key={i} href={`/dashboard/knowledge/${article.slug}`}>
+                 <Link key={i} href={`/dashboard/mobile/knowledge/${article.slug}`}>
                     <Card className="overflow-hidden">
                         <Image src={article.image} alt={article.title} width={400} height={200} className="w-full h-36 object-cover" data-ai-hint={article.hint}/>
                         <CardContent className="p-3">
@@ -261,5 +261,3 @@ export default function MobilePage() {
     </div>
   );
 }
-
-    
