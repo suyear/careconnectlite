@@ -5,13 +5,14 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Home, Calendar, Users, BookOpen, Search, MessageSquare, Video, Users2, Bookmark, Eye, QrCode, PlusCircle, Filter, Switch, User, UserPlus } from "lucide-react";
+import { Home, Calendar, Users, BookOpen, Search, MessageSquare, Video, Users2, Bookmark, Eye, QrCode, PlusCircle, Filter, User, UserPlus } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 
 // Mock Data
 const activities = [
@@ -310,3 +311,5 @@ export default function MobilePage() {
     </div>
   );
 }
+
+    
