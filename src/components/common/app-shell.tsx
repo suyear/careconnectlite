@@ -11,6 +11,7 @@ import {
   Stethoscope,
   Users,
   Smartphone,
+  Hospital,
 } from 'lucide-react';
 import {
   SidebarProvider,
@@ -33,6 +34,7 @@ const menuItems = [
   { href: '/dashboard/visits', label: '访问记录', icon: FileText },
   { href: '/dashboard/patients', label: '患者', icon: Users },
   { href: '/dashboard/doctors', label: '医生', icon: Stethoscope },
+  { href: '/dashboard/hospitals', label: '医院', icon: Hospital },
   { href: '/dashboard/knowledge', label: '知识库', icon: BookOpen },
   { href: '/dashboard/messages', label: '消息', icon: MessageSquare },
   { href: '/dashboard/mobile', label: '移动部分', icon: Smartphone },
