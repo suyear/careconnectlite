@@ -156,33 +156,9 @@ const PatientsPage = () => (
     <div className="px-4 space-y-4">
         <div className="flex justify-between items-center">
             <h2 className="text-xl font-semibold">我的患者</h2>
-            <Dialog>
-                <DialogTrigger asChild>
-                    <Button size="sm"><PlusCircle className="mr-2 h-4 w-4" /> 添加</Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-[400px] rounded-t-lg bottom-0 translate-y-0 mx-auto sm:bottom-auto sm:translate-y-[-50%]">
-                    <DialogHeader>
-                        <DialogTitle>添加新患者</DialogTitle>
-                        <DialogDescription>选择一种方法将新患者添加到您的列表中。</DialogDescription>
-                    </DialogHeader>
-                    <div className="space-y-4 py-4">
-                        <div className="space-y-2">
-                             <Label htmlFor="name">全名</Label>
-                             <Input id="name" placeholder="张三" />
-                        </div>
-                         <div className="space-y-2">
-                            <Label htmlFor="phone">电话号码</Label>
-                            <Input id="phone" placeholder="+86 123 4567 8901" />
-                        </div>
-                        <Button className="w-full">保存患者</Button>
-                         <div className="relative">
-                            <div className="absolute inset-0 flex items-center"><span className="w-full border-t"></span></div>
-                            <div className="relative flex justify-center text-xs uppercase"><span className="bg-background px-2 text-muted-foreground">或</span></div>
-                        </div>
-                        <Button variant="outline" className="w-full"><QrCode className="mr-2 h-4 w-4"/> 扫描二维码</Button>
-                    </div>
-                </DialogContent>
-            </Dialog>
+            <Link href="/dashboard/mobile/add-patient">
+                <Button size="sm"><PlusCircle className="mr-2 h-4 w-4" /> 添加</Button>
+            </Link>
         </div>
         {patients.map((patient, i) => (
             <Card key={i}>
@@ -326,5 +302,3 @@ export default function MobilePage() {
     </div>
   );
 }
-
-    
