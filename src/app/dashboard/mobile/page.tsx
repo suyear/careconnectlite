@@ -5,7 +5,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Home, Calendar, Users, BookOpen, Search, MessageSquare, Video, Users2, Bookmark, Eye, QrCode, PlusCircle, Filter, User, UserPlus } from "lucide-react";
+import { Home, Calendar, Users, BookOpen, Search, MessageSquare, Video, Users2, Bookmark, Eye, QrCode, PlusCircle, Filter, User, UserPlus, Award } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
@@ -238,6 +238,7 @@ const KnowledgePage = () => (
 export default function MobilePage() {
   const [activeTab, setActiveTab] = useState("home");
   const [userRole, setUserRole] = useState<UserRole>('patient');
+  const [points, setPoints] = useState(120);
 
   const handleRoleChange = (checked: boolean) => {
     setUserRole(checked ? 'doctor' : 'patient');
@@ -251,6 +252,9 @@ export default function MobilePage() {
   ];
 
   const renderContent = () => {
+    if (userRole === 'doctor' && activeTab === 'patients') {
+        return <PatientsPage />;
+    }
     const activeItem = navItems.find(item => item.id === activeTab);
     return activeItem ? activeItem.component : <HomePage userRole={userRole} />;
   }
@@ -267,8 +271,8 @@ export default function MobilePage() {
               <AvatarFallback>{userRole === 'patient' ? "Z" : "S"}</AvatarFallback>
             </Avatar>
           </div>
-
-          <div className="px-4 mb-4">
+          
+          <div className="px-4 mb-4 space-y-4">
              <div className="flex items-center justify-between p-2 rounded-lg bg-muted">
                 <div className="flex items-center gap-2 text-sm font-medium">
                   <User className={`h-5 w-5 ${userRole === 'patient' ? 'text-primary' : 'text-muted-foreground'}`}/>
@@ -280,9 +284,19 @@ export default function MobilePage() {
                   <span>医生</span>
                 </div>
             </div>
-          </div>
-          
-           <div className="px-4 mb-4">
+            
+            {userRole === 'doctor' && (
+                <Card>
+                    <CardContent className="p-3 flex justify-between items-center">
+                        <div className="flex items-center gap-3">
+                            <Award className="h-6 w-6 text-amber-500" />
+                            <p className="font-semibold">我的积分</p>
+                        </div>
+                        <p className="text-lg font-bold">{points}</p>
+                    </CardContent>
+                </Card>
+            )}
+
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <input type="text" placeholder="搜索..." className="w-full bg-muted rounded-full pl-10 pr-4 py-2" />
@@ -295,6 +309,7 @@ export default function MobilePage() {
         <div className="absolute bottom-0 left-0 right-0 w-full max-w-[420px] mx-auto bg-background/80 backdrop-blur-sm border-t border-gray-200 rounded-b-[32px]">
           <div className="flex justify-around items-center p-2">
             {navItems.map(item => (
+                (userRole === 'patient' && item.id === 'patients') ? null :
                 <Button 
                     key={item.id}
                     variant="ghost"
@@ -311,5 +326,3 @@ export default function MobilePage() {
     </div>
   );
 }
-
-    

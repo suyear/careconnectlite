@@ -24,62 +24,17 @@ export default function ActivityDetailPage() {
   const params = useParams();
   const { toast } = useToast();
   const { id } = params;
-
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const [points, setPoints] = useState(120);
 
   const activity = activities.find(a => a.id === id);
-
-  useEffect(() => {
-    if (!isCameraOpen) return;
-
-    const getCameraPermission = async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-        setHasCameraPermission(true);
-
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-      } catch (error) {
-        console.error('Error accessing camera:', error);
-        setHasCameraPermission(false);
-        setIsCameraOpen(false);
-        toast({
-          variant: 'destructive',
-          title: '相机访问被拒绝',
-          description: '请在您的浏览器设置中启用相机权限，以使用此功能。',
-        });
-      }
-    };
-
-    getCameraPermission();
-    
-    return () => {
-        if (videoRef.current && videoRef.current.srcObject) {
-            const stream = videoRef.current.srcObject as MediaStream;
-            stream.getTracks().forEach(track => track.stop());
-        }
-    }
-  }, [isCameraOpen, toast]);
-
+  
   const handleTakePhoto = () => {
-      if (videoRef.current && canvasRef.current) {
-          const video = videoRef.current;
-          const canvas = canvasRef.current;
-          canvas.width = video.videoWidth;
-          canvas.height = video.videoHeight;
-          const context = canvas.getContext('2d');
-          context?.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
-          const dataUrl = canvas.toDataURL('image/png');
-          setCapturedImage(dataUrl);
-          setIsCameraOpen(false);
-      }
+      // Simulate taking a photo by setting a placeholder image
+      setCapturedImage("https://placehold.co/800x600.png");
+      setIsCameraOpen(false);
   }
   
   const handleUpload = () => {
@@ -111,27 +66,12 @@ export default function ActivityDetailPage() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
         </div>
-
-        <div className="absolute top-4 right-4 z-10">
-            <div className="flex items-center gap-2 bg-white/50 backdrop-blur-sm rounded-full px-3 py-1.5">
-                <Award className="h-5 w-5 text-amber-500" />
-                <span className="font-bold text-sm">{points} 积分</span>
-            </div>
-        </div>
         
         <div className="flex-1 overflow-y-auto">
             {isCameraOpen ? (
-                 <div className="w-full h-60 bg-black flex items-center justify-center">
-                    <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
-                    {hasCameraPermission === false && (
-                         <Alert variant="destructive" className="m-4">
-                            <AlertTitle>需要相机权限</AlertTitle>
-                            <AlertDescription>
-                                请允许访问相机以使用此功能。
-                            </AlertDescription>
-                        </Alert>
-                    )}
-                     <canvas ref={canvasRef} className="hidden"></canvas>
+                 <div className="w-full h-60 bg-black flex flex-col items-center justify-center text-white">
+                    <Camera className="h-16 w-16 mb-4" />
+                    <p>相机预览占位符</p>
                  </div>
             ) : capturedImage ? (
                 <Image src={capturedImage} alt="活动照片预览" width={420} height={240} className="w-full h-60 object-cover" />
@@ -153,7 +93,7 @@ export default function ActivityDetailPage() {
                 </div>
                 <p className="text-foreground/80">{activity.description}</p>
                 
-                {!isOnline && !capturedImage && (
+                {!isOnline && !capturedImage && !isCameraOpen && (
                     <Card>
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2"><Camera className="h-5 w-5" /> 拍照打卡</CardTitle>
@@ -173,7 +113,7 @@ export default function ActivityDetailPage() {
                         <CardContent className="p-4">
                             <Button className="w-full" onClick={handleTakePhoto}>
                                 <Camera className="mr-2 h-4 w-4" />
-                                拍摄照片
+                                模拟拍照
                             </Button>
                         </CardContent>
                     </Card>
@@ -234,5 +174,3 @@ export default function ActivityDetailPage() {
     </div>
   );
 }
-
-    
