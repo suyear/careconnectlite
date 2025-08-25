@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -31,7 +32,7 @@ import { Button } from '@/components/ui/button';
 const menuItems = [
   { href: '/dashboard', label: '仪表盘', icon: Home },
   { href: '/dashboard/activities', label: '活动', icon: Activity },
-  { href: '/dashboard/visits', label: '访问记录', icon: FileText },
+  { href: '/dashboard/visits', label: '就诊记录', icon: FileText },
   { href: '/dashboard/patients', label: '患者', icon: Users },
   { href: '/dashboard/doctors', label: '医生', icon: Stethoscope },
   { href: '/dashboard/hospitals', label: '医院', icon: Hospital },
