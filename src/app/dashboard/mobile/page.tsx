@@ -1,10 +1,11 @@
+
 'use client'
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Home, Calendar, Users, BookOpen, Search, MessageSquare, Video, Users2, Bookmark, Eye, QrCode, PlusCircle, Filter } from "lucide-react";
+import { Home, Calendar, Users, BookOpen, Search, MessageSquare, Video, Users2, Bookmark, Eye, QrCode, PlusCircle, Filter, Switch, User, UserPlus } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
@@ -33,9 +34,10 @@ const patients = [
 
 const knowledgeCategories = ["全部", "心脏病学", "营养学", "普外科", "预防保健"];
 
+type UserRole = 'patient' | 'doctor';
 
 // Components for each tab
-const HomePage = () => (
+const HomePage = ({ userRole }: { userRole: UserRole }) => (
     <div className="px-4 space-y-6">
         <Card className="bg-primary/10 border-primary/20">
             <CardHeader>
@@ -57,26 +59,54 @@ const HomePage = () => (
             </CardFooter>
         </Card>
 
-        <Card>
-            <CardHeader>
-                <CardTitle>我的医生</CardTitle>
-            </CardHeader>
-            <CardContent className="flex justify-between items-center">
-                <div className="flex items-center gap-3">
-                    <Avatar>
-                        <AvatarImage src="https://placehold.co/40x40.png" alt="史密斯医生" data-ai-hint="doctor portrait" />
-                        <AvatarFallback>S</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="font-semibold">史密斯医生</p>
-                        <p className="text-sm text-muted-foreground">心脏病专家</p>
+        {userRole === 'patient' ? (
+            <Card>
+                <CardHeader>
+                    <CardTitle>我的医生</CardTitle>
+                </CardHeader>
+                <CardContent className="flex justify-between items-center">
+                    <div className="flex items-center gap-3">
+                        <Avatar>
+                            <AvatarImage src="https://placehold.co/40x40.png" alt="史密斯医生" data-ai-hint="doctor portrait" />
+                            <AvatarFallback>S</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <p className="font-semibold">史密斯医生</p>
+                            <p className="text-sm text-muted-foreground">心脏病专家</p>
+                        </div>
                     </div>
-                </div>
-                <Button variant="outline" size="icon">
-                    <MessageSquare className="h-5 w-5" />
-                </Button>
-            </CardContent>
-        </Card>
+                    <Button variant="outline" size="icon">
+                        <MessageSquare className="h-5 w-5" />
+                    </Button>
+                </CardContent>
+            </Card>
+        ) : (
+             <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                    <CardTitle>我的患者</CardTitle>
+                    <Button variant="outline" size="sm">查看全部</Button>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                   {patients.slice(0,2).map(p => (
+                     <div key={p.name} className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                            <Avatar>
+                                <AvatarImage src={p.avatar} alt={p.name} data-ai-hint="patient portrait" />
+                                <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                                <p className="font-semibold">{p.name}</p>
+                                <p className="text-sm text-muted-foreground">{p.condition}</p>
+                            </div>
+                        </div>
+                        <Button variant="ghost" size="icon">
+                            <MessageSquare className="h-5 w-5" />
+                        </Button>
+                    </div>
+                   ))}
+                </CardContent>
+            </Card>
+        )}
 
         <div>
             <h2 className="text-lg font-semibold mb-2">精选文章</h2>
@@ -206,9 +236,14 @@ const KnowledgePage = () => (
 
 export default function MobilePage() {
   const [activeTab, setActiveTab] = useState("home");
-  
+  const [userRole, setUserRole] = useState<UserRole>('patient');
+
+  const handleRoleChange = (checked: boolean) => {
+    setUserRole(checked ? 'doctor' : 'patient');
+  }
+
   const navItems = [
-    { id: "home", label: "首页", icon: Home, component: <HomePage /> },
+    { id: "home", label: "首页", icon: Home, component: <HomePage userRole={userRole} /> },
     { id: "activities", label: "活动", icon: Calendar, component: <ActivityPage /> },
     { id: "patients", label: "患者", icon: Users, component: <PatientsPage /> },
     { id: "knowledge", label: "知识库", icon: BookOpen, component: <KnowledgePage /> },
@@ -216,7 +251,7 @@ export default function MobilePage() {
 
   const renderContent = () => {
     const activeItem = navItems.find(item => item.id === activeTab);
-    return activeItem ? activeItem.component : <HomePage />;
+    return activeItem ? activeItem.component : <HomePage userRole={userRole} />;
   }
 
   return (
@@ -225,14 +260,28 @@ export default function MobilePage() {
         
         <div className="flex-1 overflow-y-auto pb-20">
           <div className="p-4 flex justify-between items-center sticky top-0 bg-background/80 backdrop-blur-sm z-10">
-            <h1 className="text-2xl font-bold">下午好, 张三</h1>
+            <h1 className="text-2xl font-bold">下午好, {userRole === 'patient' ? "张三" : "史密斯医生"}</h1>
             <Avatar>
-              <AvatarImage src="https://placehold.co/40x40.png" alt="张三" data-ai-hint="patient portrait" />
-              <AvatarFallback>Z</AvatarFallback>
+              <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint="portrait" />
+              <AvatarFallback>{userRole === 'patient' ? "Z" : "S"}</AvatarFallback>
             </Avatar>
           </div>
 
           <div className="px-4 mb-4">
+             <div className="flex items-center justify-between p-2 rounded-lg bg-muted">
+                <div className="flex items-center gap-2 text-sm font-medium">
+                  <User className={`h-5 w-5 ${userRole === 'patient' ? 'text-primary' : 'text-muted-foreground'}`}/>
+                  <span>患者</span>
+                </div>
+                <Switch checked={userRole === 'doctor'} onCheckedChange={handleRoleChange} />
+                <div className="flex items-center gap-2 text-sm font-medium">
+                  <UserPlus className={`h-5 w-5 ${userRole === 'doctor' ? 'text-primary' : 'text-muted-foreground'}`}/>
+                  <span>医生</span>
+                </div>
+            </div>
+          </div>
+          
+           <div className="px-4 mb-4">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <input type="text" placeholder="搜索..." className="w-full bg-muted rounded-full pl-10 pr-4 py-2" />
