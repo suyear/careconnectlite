@@ -14,9 +14,9 @@ import { Label } from "@/components/ui/label";
 
 // Mock Data
 const activities = [
-  { title: "在线讲座：心脏健康", type: "在线讲座", date: "2023-11-15", time: "19:00", status: "可参加", icon: Video },
-  { title: "糖尿病管理工作坊", type: "在线课堂", date: "2023-11-20", time: "14:00", status: "可参加", icon: Video },
-  { title: "院内研讨会：最新外科技术", type: "线下活动", date: "2023-11-22", time: "09:00", status: "已结束", icon: Users2 },
+  { id: "1", title: "在线讲座：心脏健康", type: "在线讲座", date: "2023-11-15", time: "19:00", status: "可参加", icon: Video },
+  { id: "2", title: "糖尿病管理工作坊", type: "在线课堂", date: "2023-11-20", time: "14:00", status: "可参加", icon: Video },
+  { id: "3", title: "院内研讨会：最新外科技术", type: "线下活动", date: "2023-11-22", time: "09:00", status: "已结束", icon: Users2, address: "市第一人民医院学术报告厅" },
 ];
 
 const articles = [
@@ -102,24 +102,21 @@ const HomePage = () => (
 const ActivityPage = () => (
     <div className="px-4 space-y-4">
         <h2 className="text-xl font-semibold">所有活动</h2>
-        {activities.map((activity, i) => (
-            <Card key={i}>
-                <CardContent className="p-4 flex items-center gap-4">
-                    <div className="p-3 bg-muted rounded-lg">
-                        <activity.icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <div className="flex-1">
-                        <p className="font-semibold">{activity.title}</p>
-                        <p className="text-sm text-muted-foreground">{activity.type} &middot; {activity.date} {activity.time}</p>
-                    </div>
-                     <Badge variant={activity.status === "可参加" ? "default" : "outline"}>{activity.status}</Badge>
-                </CardContent>
-                 {activity.status === "可参加" && (
-                    <CardFooter className="p-2 border-t">
-                        <Button variant="ghost" className="w-full">报名参加</Button>
-                    </CardFooter>
-                )}
-            </Card>
+        {activities.map((activity) => (
+            <Link key={activity.id} href={`/dashboard/mobile/activity/${activity.id}`} className="block">
+                <Card>
+                    <CardContent className="p-4 flex items-center gap-4">
+                        <div className="p-3 bg-muted rounded-lg">
+                            <activity.icon className="h-6 w-6 text-primary" />
+                        </div>
+                        <div className="flex-1">
+                            <p className="font-semibold">{activity.title}</p>
+                            <p className="text-sm text-muted-foreground">{activity.type} &middot; {activity.date} {activity.time}</p>
+                        </div>
+                        <Badge variant={activity.status === "可参加" ? "default" : "outline"}>{activity.status}</Badge>
+                    </CardContent>
+                </Card>
+            </Link>
         ))}
     </div>
 );
@@ -132,7 +129,7 @@ const PatientsPage = () => (
                 <DialogTrigger asChild>
                     <Button size="sm"><PlusCircle className="mr-2 h-4 w-4" /> 添加</Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-[400px] rounded-t-lg bottom-0 translate-y-0 mx-auto">
+                <DialogContent className="max-w-[400px] rounded-t-lg bottom-0 translate-y-0 mx-auto sm:bottom-auto sm:translate-y-[-50%]">
                     <DialogHeader>
                         <DialogTitle>添加新患者</DialogTitle>
                         <DialogDescription>选择一种方法将新患者添加到您的列表中。</DialogDescription>
@@ -224,18 +221,10 @@ export default function MobilePage() {
 
   return (
     <div className="flex justify-center items-center bg-muted/40 p-4 sm:p-8">
-      <div className="w-full max-w-[420px] h-[800px] bg-background rounded-[40px] shadow-2xl border-8 border-gray-800 flex flex-col overflow-hidden">
-        <div className="bg-gray-800 p-2 flex justify-between items-center">
-          <span className="text-white text-sm font-bold">9:41</span>
-          <div className="w-1/3 h-6 bg-gray-800 rounded-full"></div>
-          <div className="flex gap-1 items-center">
-            <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1.5a8.5 8.5 0 100 17a8.5 8.5 0 000-17zM8.5 5a1 1 0 011 1v4.5H14a1 1 0 110 2h-5.5a1 1 0 01-1-1V6a1 1 0 011-1z"></path></svg>
-            <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M18 5a2 2 0 00-2-2h-2a2 2 0 00-2 2v10a2 2 0 002 2h2a2 2 0 002-2V5zM4 15a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H6a2 2 0 00-2 2v10z"></path></svg>
-          </div>
-        </div>
+      <div className="w-full max-w-[420px] h-[800px] bg-background rounded-[40px] shadow-2xl border-8 border-gray-800 flex flex-col overflow-hidden relative">
         
         <div className="flex-1 overflow-y-auto pb-20">
-          <div className="p-4 flex justify-between items-center">
+          <div className="p-4 flex justify-between items-center sticky top-0 bg-background/80 backdrop-blur-sm z-10">
             <h1 className="text-2xl font-bold">下午好, 张三</h1>
             <Avatar>
               <AvatarImage src="https://placehold.co/40x40.png" alt="张三" data-ai-hint="patient portrait" />
@@ -253,17 +242,17 @@ export default function MobilePage() {
           {renderContent()}
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 max-w-[420px] mx-auto bg-background/80 backdrop-blur-sm border-t border-gray-200 rounded-b-[38px]">
+        <div className="absolute bottom-0 left-0 right-0 w-full max-w-[420px] mx-auto bg-background/80 backdrop-blur-sm border-t border-gray-200 rounded-b-[32px]">
           <div className="flex justify-around items-center p-2">
             {navItems.map(item => (
                 <Button 
                     key={item.id}
                     variant="ghost"
-                    className={`flex flex-col h-auto p-1 ${activeTab === item.id ? 'text-primary' : 'text-muted-foreground'}`}
+                    className={`flex flex-col h-auto p-1 rounded-lg w-1/4 ${activeTab === item.id ? 'text-primary bg-primary/10' : 'text-muted-foreground'}`}
                     onClick={() => setActiveTab(item.id)}
                 >
                     <item.icon className="h-6 w-6 mb-1" />
-                    <span className="text-xs">{item.label}</span>
+                    <span className="text-xs font-medium">{item.label}</span>
                 </Button>
             ))}
           </div>
