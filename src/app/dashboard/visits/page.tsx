@@ -89,7 +89,7 @@ export default function VisitsPage() {
                       <div className="text-sm text-muted-foreground">{visit.hospital}</div>
                     </TableCell>
                     <TableCell>{visit.date}</TableCell>
-                    <TableCell><Badge variant="accent">{visit.status}</Badge></TableCell>
+                    <TableCell><Badge variant="secondary">{visit.status}</Badge></TableCell>
                     <TableCell className="text-right">
                       <Button variant="ghost" size="icon">
                         <FileDown className="h-4 w-4" />
