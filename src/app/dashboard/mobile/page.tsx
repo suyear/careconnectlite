@@ -21,8 +21,8 @@ const activities = [
 
 const articles = [
   { slug: "understanding-hypertension", title: "了解高血压", category: "心脏病学", image: "https://placehold.co/600x400.png", views: 1200, hint: "heart check" },
-  { slug: "healthy-eating-habits", title: "健康饮食习惯", category: "营养学", image: "https://placehold.co/600x400.png", views: 2500, hint: "healthy food" },
-  { slug: "post-surgery-recovery", title: "术后恢复", category: "普外科", image: "https://placehold.co/600x400.png", views: 850, hint: "hospital recovery" },
+  { slug: "managing-diabetes-effectively", title: "健康饮食习惯", category: "营养学", image: "https://placehold.co/600x400.png", views: 2500, hint: "healthy food" },
+  { slug: "post-surgery-recovery-guide", title: "术后恢复", category: "普外科", image: "https://placehold.co/600x400.png", views: 850, hint: "hospital recovery" },
 ];
 
 const patients = [

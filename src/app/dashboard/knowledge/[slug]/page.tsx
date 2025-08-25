@@ -37,6 +37,7 @@ const articleData = {
 };
 
 async function getArticle(slug: string) {
+    // In a real app, you'd fetch this from a CMS or database.
     return articleData;
 }
 
@@ -47,16 +48,18 @@ export default async function ArticlePage({ params }: { params: { slug:string } 
     return <div>找不到文章</div>;
   }
   
+  // This is a simplified way to get plain text for the AI suggestion.
+  // In a real app, you might want a more robust way to handle this.
   const plainTextContent = article.content.replace(/<[^>]*>/g, ' ');
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <article className="lg:col-span-2">
-            <header className="space-y-4 mb-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+        <article className="lg:col-span-2 bg-card p-4 sm:p-6 rounded-lg shadow-sm">
+            <header className="space-y-4 mb-6">
                 <Badge variant="outline">{article.category}</Badge>
-                <h1 className="text-4xl font-bold tracking-tight text-primary">{article.title}</h1>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">{article.title}</h1>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
                         <Avatar className="h-8 w-8">
                             <AvatarImage src={article.authorAvatar} alt={article.author} data-ai-hint="doctor portrait"/>
@@ -64,9 +67,9 @@ export default async function ArticlePage({ params }: { params: { slug:string } 
                         </Avatar>
                         <span>{article.author}</span>
                     </div>
-                    <span>&middot;</span>
+                    <span className="hidden sm:inline">&middot;</span>
                     <span>{article.publishedDate}</span>
-                    <span>&middot;</span>
+                    <span className="hidden sm:inline">&middot;</span>
                     <span>{article.readTime}</span>
                 </div>
             </header>
@@ -81,11 +84,11 @@ export default async function ArticlePage({ params }: { params: { slug:string } 
             />
             
             <div
-                className="space-y-4 text-lg text-foreground/90"
+                className="prose prose-lg max-w-none text-foreground/90"
                 dangerouslySetInnerHTML={{ __html: article.content }}
             />
             
-            <div className="mt-8 pt-6 border-t flex justify-between items-center">
+            <div className="mt-8 pt-6 border-t flex flex-col sm:flex-row justify-between items-center gap-4">
                 <p className="text-sm text-muted-foreground">您觉得这篇文章有帮助吗？</p>
                 <div className="flex gap-2">
                     <Button variant="outline"><Bookmark className="mr-2 h-4 w-4" /> 保存文章</Button>
