@@ -27,21 +27,21 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 
 const menuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: Home },
-  { href: '/dashboard/activities', label: 'Activities', icon: Activity },
-  { href: '/dashboard/visits', label: 'Visit Records', icon: FileText },
-  { href: '/dashboard/patients', label: 'Patients', icon: Users },
-  { href: '/dashboard/knowledge', label: 'Knowledge Base', icon: BookOpen },
-  { href: '/dashboard/messages', label: 'Messages', icon: MessageSquare },
+  { href: '/dashboard', label: '仪表盘', icon: Home },
+  { href: '/dashboard/activities', label: '活动', icon: Activity },
+  { href: '/dashboard/visits', label: '访问记录', icon: FileText },
+  { href: '/dashboard/patients', label: '患者', icon: Users },
+  { href: '/dashboard/knowledge', label: '知识库', icon: BookOpen },
+  { href: '/dashboard/messages', label: '消息', icon: MessageSquare },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const getPageTitle = () => {
-    if (pathname === '/dashboard') return 'Dashboard';
+    if (pathname === '/dashboard') return '仪表盘';
     const currentItem = menuItems.find((item) => pathname.startsWith(item.href) && item.href !== '/dashboard');
-    return currentItem ? currentItem.label : 'Dashboard';
+    return currentItem ? currentItem.label : '仪表盘';
   }
 
   return (
@@ -75,12 +75,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <SidebarFooter>
             <div className="flex items-center gap-3 p-2 rounded-md transition-colors">
                 <Avatar>
-                    <AvatarImage src="https://placehold.co/40x40.png" alt="Dr. Smith" data-ai-hint="doctor portrait" />
-                    <AvatarFallback>DS</AvatarFallback>
+                    <AvatarImage src="https://placehold.co/40x40.png" alt="史密斯医生" data-ai-hint="doctor portrait" />
+                    <AvatarFallback>S</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col text-sm overflow-hidden">
-                    <span className="font-semibold truncate">Dr. Smith</span>
-                    <span className="text-muted-foreground truncate">Cardiologist</span>
+                    <span className="font-semibold truncate">史密斯医生</span>
+                    <span className="text-muted-foreground truncate">心脏病专家</span>
                 </div>
             </div>
         </SidebarFooter>

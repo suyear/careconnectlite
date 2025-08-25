@@ -7,23 +7,23 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Paperclip, Search, Send, Smile } from "lucide-react";
 
 const conversations = [
-  { name: "John Doe", lastMessage: "Thank you, doctor!", time: "10:42 AM", unread: 0, avatar: "https://placehold.co/40x40.png", hint: "patient portrait" },
-  { name: "Jane Smith", lastMessage: "I'll schedule the test for next week.", time: "Yesterday", unread: 2, avatar: "https://placehold.co/40x40.png", hint: "patient portrait" },
-  { name: "Peter Jones", lastMessage: "Is this medication safe?", time: "3 days ago", unread: 0, avatar: "https://placehold.co/40x40.png", hint: "patient portrait" },
-  { name: "Sales Assistant Alex", lastMessage: "Here are the materials from the visit.", time: "4 days ago", unread: 0, avatar: "https://placehold.co/40x40.png", hint: "sales assistant portrait" },
+  { name: "张三", lastMessage: "谢谢您，医生！", time: "上午10:42", unread: 0, avatar: "https://placehold.co/40x40.png", hint: "patient portrait" },
+  { name: "李四", lastMessage: "我下周会安排检查。", time: "昨天", unread: 2, avatar: "https://placehold.co/40x40.png", hint: "patient portrait" },
+  { name: "王五", lastMessage: "这个药安全吗？", time: "3天前", unread: 0, avatar: "https://placehold.co/40x40.png", hint: "patient portrait" },
+  { name: "销售助理小张", lastMessage: "这是访问的材料。", time: "4天前", unread: 0, avatar: "https://placehold.co/40x40.png", hint: "sales assistant portrait" },
 ];
 
 const messages = [
-  { sender: "Jane Smith", text: "Good morning, doctor. I have a question about my new prescription.", time: "9:15 AM", fromMe: false },
-  { sender: "Me", text: "Good morning, Jane. Of course, what's on your mind?", time: "9:16 AM", fromMe: true },
-  { sender: "Jane Smith", text: "I've been feeling a bit dizzy since I started taking it. Is that a common side effect?", time: "9:18 AM", fromMe: false },
-  { sender: "Me", text: "Dizziness can be a side effect, though it's usually mild and temporary. How severe is it?", time: "9:20 AM", fromMe: true },
-  { sender: "Me", text: "Also, make sure you are taking it with food as we discussed.", time: "9:20 AM", fromMe: true },
-  { sender: "Jane Smith", text: "It's not too bad, just a little unsteady. I have been taking it with meals. I'll monitor it for another day or two.", time: "9:25 AM", fromMe: false },
-  { sender: "Me", text: "Sounds like a good plan. If it gets worse or doesn't improve in a couple of days, let me know, and we can explore other options.", time: "9:26 AM", fromMe: true },
-  { sender: "Jane Smith", text: "Thank you for the advice, doctor. I feel much better knowing that.", time: "9:30 AM", fromMe: false },
-  { sender: "Me", text: "You're welcome. Take care.", time: "9:31 AM", fromMe: true },
-   { sender: "Jane Smith", text: "I'll schedule the test for next week.", time: "Yesterday", fromMe: false },
+  { sender: "李四", text: "医生，早上好。我有一个关于新处方的问题。", time: "上午9:15", fromMe: false },
+  { sender: "我", text: "早上好，李四。当然，有什么问题吗？", time: "上午9:16", fromMe: true },
+  { sender: "李四", text: "我开始服用后感觉有点头晕。这是常见的副作用吗？", time: "上午9:18", fromMe: false },
+  { sender: "我", text: "头晕可能是一种副作用，但通常是轻微和暂时的。有多严重？", time: "上午9:20", fromMe: true },
+  { sender: "我", text: "另外，请确保像我们讨论的那样随餐服用。", time: "上午9:20", fromMe: true },
+  { sender: "李四", text: "不是很严重，只是有点不稳。我一直随餐服用。我会再观察一两天。", time: "上午9:25", fromMe: false },
+  { sender: "我", text: "听起来是个好计划。如果情况恶化或几天内没有改善，请告诉我，我们可以探讨其他选择。", time: "上午9:26", fromMe: true },
+  { sender: "李四", text: "谢谢您的建议，医生。知道这些我感觉好多了。", time: "上午9:30", fromMe: false },
+  { sender: "我", text: "不客气。保重。", time: "上午9:31", fromMe: true },
+  { sender: "李四", text: "我下周会安排检查。", time: "昨天", fromMe: false },
 ];
 
 export default function MessagesPage() {
@@ -31,10 +31,10 @@ export default function MessagesPage() {
     <div className="h-[calc(100vh-112px)] grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-0 border rounded-lg overflow-hidden bg-card shadow-lg">
       <div className="md:col-span-1 lg:col-span-1 flex flex-col border-r">
         <div className="p-4 border-b">
-            <h2 className="text-xl font-semibold">Conversations</h2>
+            <h2 className="text-xl font-semibold">对话</h2>
             <div className="relative mt-4">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input placeholder="Search..." className="pl-8" />
+                <Input placeholder="搜索..." className="pl-8" />
             </div>
         </div>
         <ScrollArea className="flex-1">
@@ -67,7 +67,7 @@ export default function MessagesPage() {
           </Avatar>
           <div>
             <p className="font-semibold">{conversations[1].name}</p>
-            <p className="text-sm text-muted-foreground">Active now</p>
+            <p className="text-sm text-muted-foreground">在线</p>
           </div>
         </div>
 
@@ -87,7 +87,7 @@ export default function MessagesPage() {
 
         <div className="p-4 border-t bg-background rounded-b-lg">
           <div className="relative">
-            <Input placeholder="Type a message..." className="pr-24 h-12" />
+            <Input placeholder="输入消息..." className="pr-24 h-12" />
             <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 <Button variant="ghost" size="icon"><Smile className="h-5 w-5" /></Button>
                 <Button variant="ghost" size="icon"><Paperclip className="h-5 w-5" /></Button>

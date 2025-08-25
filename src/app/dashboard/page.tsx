@@ -1,29 +1,29 @@
 'use client';
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, XAxis, YAxis, CartesianGrid } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Activity, UserPlus, Hospital, Stethoscope, Briefcase } from 'lucide-react';
 
 const stats = [
-  { title: "New Patients", value: "120", icon: UserPlus, change: "+12.5%" },
-  { title: "New Doctors", value: "15", icon: Stethoscope, change: "+5.2%" },
-  { title: "Visits This Month", value: "240", icon: Briefcase, change: "-2.1%" },
-  { title: "Active Hospitals", value: "8", icon: Hospital, change: "+1" },
+  { title: "新患者", value: "120", icon: UserPlus, change: "+12.5% 较上月" },
+  { title: "新医生", value: "15", icon: Stethoscope, change: "+5.2% 较上月" },
+  { title: "本月访问", value: "240", icon: Briefcase, change: "-2.1% 较上月" },
+  { title: "活跃医院", value: "8", icon: Hospital, change: "+1 较上月" },
 ];
 
 const chartData = [
-  { month: 'Jan', engagement: 186 },
-  { month: 'Feb', engagement: 305 },
-  { month: 'Mar', engagement: 237 },
-  { month: 'Apr', engagement: 273 },
-  { month: 'May', engagement: 209 },
-  { month: 'Jun', engagement: 214 },
+  { month: '一月', engagement: 186 },
+  { month: '二月', engagement: 305 },
+  { month: '三月', engagement: 237 },
+  { month: '四月', engagement: 273 },
+  { month: '五月', engagement: 209 },
+  { month: '六月', engagement: 214 },
 ];
 
 const chartConfig = {
   engagement: {
-    label: "Engagement",
+    label: "参与度",
     color: "hsl(var(--primary))",
   },
 };
@@ -40,7 +40,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stat.value}</div>
-              <p className="text-xs text-muted-foreground">{stat.change} from last month</p>
+              <p className="text-xs text-muted-foreground">{stat.change}</p>
             </CardContent>
           </Card>
         ))}
@@ -49,8 +49,8 @@ export default function DashboardPage() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Hospital Engagement</CardTitle>
-            <CardDescription>Monthly engagement levels across hospitals.</CardDescription>
+            <CardTitle>医院参与度</CardTitle>
+            <CardDescription>各医院月度参与度。</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
@@ -75,8 +75,8 @@ export default function DashboardPage() {
 
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Recent Activities</CardTitle>
-            <CardDescription>Latest activities from doctors and assistants.</CardDescription>
+            <CardTitle>最近活动</CardTitle>
+            <CardDescription>医生和助理的最新活动。</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -85,8 +85,8 @@ export default function DashboardPage() {
                     <Activity className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-medium">Online Lecture: New Cardiology Treatments</p>
-                  <p className="text-sm text-muted-foreground">Dr. Emily Carter - 2 days ago</p>
+                  <p className="font-medium">在线讲座：心脏病学新疗法</p>
+                  <p className="text-sm text-muted-foreground">艾米丽·卡特博士 - 2天前</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -94,8 +94,8 @@ export default function DashboardPage() {
                     <Activity className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-medium">In-Hospital Workshop</p>
-                  <p className="text-sm text-muted-foreground">Community General Hospital - 3 days ago</p>
+                  <p className="font-medium">院内研讨会</p>
+                  <p className="text-sm text-muted-foreground">社区总医院 - 3天前</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -103,8 +103,8 @@ export default function DashboardPage() {
                     <Activity className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-medium">Patient Education Seminar</p>
-                  <p className="text-sm text-muted-foreground">Dr. Ben Adams - 5 days ago</p>
+                  <p className="font-medium">患者教育研讨会</p>
+                  <p className="text-sm text-muted-foreground">本·亚当斯博士 - 5天前</p>
                 </div>
               </div>
             </div>

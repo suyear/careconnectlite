@@ -35,7 +35,7 @@ export function RelatedArticles({ articleTitle, articleContent }: RelatedArticle
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-primary">
           <Lightbulb className="h-5 w-5" />
-          Related Articles
+          相关文章
         </CardTitle>
       </CardHeader>
       <CardContent>

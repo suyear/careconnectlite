@@ -8,39 +8,39 @@ import Link from "next/link";
 import Image from "next/image";
 
 const articles = [
-  { slug: "understanding-hypertension", title: "Understanding Hypertension: Causes and Treatments", description: "A comprehensive guide to understanding high blood pressure.", image: "https://placehold.co/600x400.png", category: "Cardiology", readTime: "5 min read", author: "Dr. Emily Carter", hint: "heart health" },
-  { slug: "managing-diabetes-effectively", title: "Managing Diabetes Effectively", description: "Tips for daily management of type 2 diabetes.", image: "https://placehold.co/600x400.png", category: "Endocrinology", readTime: "7 min read", author: "Dr. Ben Adams", hint: "healthy food" },
-  { slug: "post-surgery-recovery-guide", title: "Post-Surgery Recovery Guide", description: "Best practices for a smooth recovery after surgery.", image: "https://placehold.co/600x400.png", category: "General Surgery", readTime: "10 min read", author: "Dr. Chloe Davis", hint: "hospital recovery" },
-  { slug: "the-importance-of-regular-checkups", title: "The Importance of Regular Check-ups", description: "Why you shouldn't skip your annual physical exam.", image: "https://placehold.co/600x400.png", category: "Preventive Care", readTime: "4 min read", author: "Dr. Admin", hint: "doctor checkup" },
+  { slug: "understanding-hypertension", title: "了解高血压：病因与治疗", description: "全面了解高血压的综合指南。", image: "https://placehold.co/600x400.png", category: "心脏病学", readTime: "5 分钟阅读", author: "艾米丽·卡特博士", hint: "heart health" },
+  { slug: "managing-diabetes-effectively", title: "有效管理糖尿病", description: "2型糖尿病日常管理的技巧。", image: "https://placehold.co/600x400.png", category: "内分泌学", readTime: "7 分钟阅读", author: "本·亚当斯博士", hint: "healthy food" },
+  { slug: "post-surgery-recovery-guide", title: "术后恢复指南", description: "手术后顺利恢复的最佳实践。", image: "https://placehold.co/600x400.png", category: "普外科", readTime: "10 分钟阅读", author: "克洛伊·戴维斯博士", hint: "hospital recovery" },
+  { slug: "the-importance-of-regular-checkups", title: "定期体检的重要性", description: "为什么不应跳过年度体检。", image: "https://placehold.co/600x400.png", category: "预防保健", readTime: "4 分钟阅读", author: "管理员医生", hint: "doctor checkup" },
 ];
 
-const categories = ["All", "Cardiology", "Endocrinology", "Preventive Care", "General Surgery"];
+const categories = ["全部", "心脏病学", "内分泌学", "预防保健", "普外科"];
 
 export default function KnowledgeBasePage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-            <h1 className="text-3xl font-bold tracking-tight">Knowledge Base</h1>
-            <p className="text-muted-foreground">Find articles and resources shared by medical experts.</p>
+            <h1 className="text-3xl font-bold tracking-tight">知识库</h1>
+            <p className="text-muted-foreground">查找医学专家分享的文章和资源。</p>
         </div>
         <div className="flex gap-2">
-            <Button variant="outline"><History className="mr-2 h-4 w-4" /> History</Button>
-            <Button variant="outline"><Bookmark className="mr-2 h-4 w-4" /> Saved</Button>
-            <Button><PlusCircle className="mr-2 h-4 w-4" /> Upload Article</Button>
+            <Button variant="outline"><History className="mr-2 h-4 w-4" /> 历史</Button>
+            <Button variant="outline"><Bookmark className="mr-2 h-4 w-4" /> 已保存</Button>
+            <Button><PlusCircle className="mr-2 h-4 w-4" /> 上传文章</Button>
         </div>
       </div>
 
       <div className="flex flex-col md:flex-row gap-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input placeholder="Search articles..." className="pl-10 h-12 text-lg" />
+          <Input placeholder="搜索文章..." className="pl-10 h-12 text-lg" />
         </div>
       </div>
       
       <div className="flex items-center gap-2 overflow-x-auto pb-2">
         {categories.map(category => (
-            <Button key={category} variant={category === "All" ? "default" : "outline"} className="rounded-full">
+            <Button key={category} variant={category === "全部" ? "default" : "outline"} className="rounded-full">
                 {category}
             </Button>
         ))}
@@ -59,7 +59,7 @@ export default function KnowledgeBasePage() {
                 <p className="text-sm text-muted-foreground">{article.description}</p>
               </CardContent>
               <CardFooter className="p-4 bg-muted/50 text-xs text-muted-foreground flex justify-between">
-                <span>By {article.author}</span>
+                <span>由 {article.author}</span>
                 <span>{article.readTime}</span>
               </CardFooter>
             </Card>

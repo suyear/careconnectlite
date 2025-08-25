@@ -11,10 +11,10 @@ import { PlusCircle, QrCode, MessageSquare, MoreVertical, Search, Upload } from 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const patients = [
-  { name: "John Doe", age: 45, condition: "Hypertension", lastVisit: "2023-10-15", avatar: "https://placehold.co/40x40.png" },
-  { name: "Jane Smith", age: 62, condition: "Diabetes Type 2", lastVisit: "2023-10-20", avatar: "https://placehold.co/40x40.png" },
-  { name: "Peter Jones", age: 58, condition: "Arrhythmia", lastVisit: "2023-09-30", avatar: "https://placehold.co/40x40.png" },
-  { name: "Mary Williams", age: 71, condition: "Post-surgery recovery", lastVisit: "2023-10-22", avatar: "https://placehold.co/40x40.png" },
+  { name: "张三", age: 45, condition: "高血压", lastVisit: "2023-10-15", avatar: "https://placehold.co/40x40.png" },
+  { name: "李四", age: 62, condition: "2型糖尿病", lastVisit: "2023-10-20", avatar: "https://placehold.co/40x40.png" },
+  { name: "王五", age: 58, condition: "心律失常", lastVisit: "2023-09-30", avatar: "https://placehold.co/40x40.png" },
+  { name: "赵六", age: 71, condition: "术后恢复", lastVisit: "2023-10-22", avatar: "https://placehold.co/40x40.png" },
 ];
 
 export default function PatientsPage() {
@@ -22,49 +22,49 @@ export default function PatientsPage() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Patient Management</CardTitle>
-          <CardDescription>View, add, and manage your patients.</CardDescription>
+          <CardTitle>患者管理</CardTitle>
+          <CardDescription>查看、添加和管理您的患者。</CardDescription>
         </div>
         <Dialog>
           <DialogTrigger asChild>
-            <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Patient</Button>
+            <Button><PlusCircle className="mr-2 h-4 w-4" /> 添加患者</Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[600px]">
             <DialogHeader>
-              <DialogTitle>Add New Patient</DialogTitle>
+              <DialogTitle>添加新患者</DialogTitle>
               <DialogDescription>
-                Choose a method to add a new patient to your list.
+                选择一种方法将新患者添加到您的列表中。
               </DialogDescription>
             </DialogHeader>
             <Tabs defaultValue="manual" className="w-full">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="manual">Manual Input</TabsTrigger>
-                <TabsTrigger value="import">Batch Import</TabsTrigger>
-                <TabsTrigger value="qr">Scan QR Code</TabsTrigger>
+                <TabsTrigger value="manual">手动输入</TabsTrigger>
+                <TabsTrigger value="import">批量导入</TabsTrigger>
+                <TabsTrigger value="qr">扫描二维码</TabsTrigger>
               </TabsList>
               <TabsContent value="manual" className="mt-4 space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" placeholder="John Doe" />
+                    <Label htmlFor="name">全名</Label>
+                    <Input id="name" placeholder="张三" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input id="phone" placeholder="+1 234 567 890" />
+                    <Label htmlFor="phone">电话号码</Label>
+                    <Input id="phone" placeholder="+86 123 4567 8901" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="age">Age</Label>
+                    <Label htmlFor="age">年龄</Label>
                     <Input id="age" type="number" placeholder="45" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="condition">Medical Condition</Label>
-                    <Input id="condition" placeholder="Hypertension" />
+                    <Label htmlFor="condition">医疗状况</Label>
+                    <Input id="condition" placeholder="高血压" />
                   </div>
                 </div>
                 <DialogFooter>
-                  <Button type="submit" className="mt-4">Save patient</Button>
+                  <Button type="submit" className="mt-4">保存患者</Button>
                 </DialogFooter>
               </TabsContent>
               <TabsContent value="import" className="mt-4">
@@ -72,8 +72,8 @@ export default function PatientsPage() {
                     <label htmlFor="import-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-muted hover:bg-muted/80">
                         <div className="flex flex-col items-center justify-center pt-5 pb-6">
                             <Upload className="w-10 h-10 mb-4 text-muted-foreground" />
-                            <p className="mb-2 text-lg text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                            <p className="text-sm text-muted-foreground">CSV or Excel file</p>
+                            <p className="mb-2 text-lg text-muted-foreground"><span className="font-semibold">点击上传</span>或拖放</p>
+                            <p className="text-sm text-muted-foreground">CSV 或 Excel 文件</p>
                         </div>
                         <Input id="import-file" type="file" className="hidden" />
                     </label>
@@ -81,8 +81,8 @@ export default function PatientsPage() {
               </TabsContent>
               <TabsContent value="qr" className="mt-4 flex flex-col items-center justify-center space-y-4 p-8">
                 <QrCode className="h-32 w-32 text-muted-foreground"/>
-                <p className="text-center text-muted-foreground">Scan the patient's QR code to add them instantly.</p>
-                <Button variant="outline">Open Camera</Button>
+                <p className="text-center text-muted-foreground">扫描患者的二维码可立即添加。</p>
+                <Button variant="outline">打开相机</Button>
               </TabsContent>
             </Tabs>
           </DialogContent>
@@ -91,15 +91,15 @@ export default function PatientsPage() {
       <CardContent>
         <div className="relative mb-4">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search patients..." className="pl-8" />
+          <Input placeholder="搜索患者..." className="pl-8" />
         </div>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Patient</TableHead>
-              <TableHead>Condition</TableHead>
-              <TableHead>Last Visit</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>患者</TableHead>
+              <TableHead>状况</TableHead>
+              <TableHead>上次就诊</TableHead>
+              <TableHead className="text-right">操作</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -113,7 +113,7 @@ export default function PatientsPage() {
                     </Avatar>
                     <div>
                       <div className="font-medium">{patient.name}</div>
-                      <div className="text-sm text-muted-foreground">Age: {patient.age}</div>
+                      <div className="text-sm text-muted-foreground">年龄: {patient.age}</div>
                     </div>
                   </div>
                 </TableCell>
@@ -122,11 +122,11 @@ export default function PatientsPage() {
                 <TableCell className="text-right">
                   <Button variant="ghost" size="icon">
                     <MessageSquare className="h-4 w-4" />
-                    <span className="sr-only">Message</span>
+                    <span className="sr-only">信息</span>
                   </Button>
                   <Button variant="ghost" size="icon">
                     <MoreVertical className="h-4 w-4" />
-                    <span className="sr-only">More</span>
+                    <span className="sr-only">更多</span>
                   </Button>
                 </TableCell>
               </TableRow>

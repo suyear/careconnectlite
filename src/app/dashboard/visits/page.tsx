@@ -11,9 +11,9 @@ import { Badge } from "@/components/ui/badge";
 import { Upload, FileDown, MoreVertical, Calendar as CalendarIcon, User } from "lucide-react";
 
 const visits = [
-  { doctor: "Dr. Emily Carter", hospital: "City General Hospital", date: "2023-10-25", status: "Completed", material: "brochure.pdf" },
-  { doctor: "Dr. Ben Adams", hospital: "Sunset Medical Center", date: "2023-10-24", status: "Completed", material: "presentation.pdf" },
-  { doctor: "Dr. Chloe Davis", hospital: "Mountain View Clinic", date: "2023-10-22", status: "Completed", material: "research_paper.pdf" },
+  { doctor: "艾米丽·卡特博士", hospital: "市立总医院", date: "2023-10-25", status: "已完成", material: "brochure.pdf" },
+  { doctor: "本·亚当斯博士", hospital: "日落医疗中心", date: "2023-10-24", status: "已完成", material: "presentation.pdf" },
+  { doctor: "克洛伊·戴维斯博士", hospital: "山景诊所", date: "2023-10-22", status: "已完成", material: "research_paper.pdf" },
 ];
 
 export default function VisitsPage() {
@@ -22,39 +22,39 @@ export default function VisitsPage() {
       <div className="lg:col-span-1">
         <Card className="sticky top-20">
           <CardHeader>
-            <CardTitle>Log a New Visit</CardTitle>
-            <CardDescription>Record your visit with a doctor.</CardDescription>
+            <CardTitle>记录一次新的访问</CardTitle>
+            <CardDescription>记录您与医生的访问。</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="doctor">Doctor</Label>
+              <Label htmlFor="doctor">医生</Label>
               <Select>
                 <SelectTrigger id="doctor">
-                  <SelectValue placeholder="Select a doctor" />
+                  <SelectValue placeholder="选择一位医生" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="dr-carter">Dr. Emily Carter</SelectItem>
-                  <SelectItem value="dr-adams">Dr. Ben Adams</SelectItem>
-                  <SelectItem value="dr-davis">Dr. Chloe Davis</SelectItem>
+                  <SelectItem value="dr-carter">艾米丽·卡特博士</SelectItem>
+                  <SelectItem value="dr-adams">本·亚当斯博士</SelectItem>
+                  <SelectItem value="dr-davis">克洛伊·戴维斯博士</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="date">Date of Visit</Label>
+              <Label htmlFor="date">访问日期</Label>
               <Input id="date" type="date" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="notes">Visit Notes</Label>
-              <Textarea id="notes" placeholder="e.g., Discussed new device features..." />
+              <Label htmlFor="notes">访问记录</Label>
+              <Textarea id="notes" placeholder="例如：讨论了新设备的功能..." />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="materials">Upload Materials</Label>
+              <Label htmlFor="materials">上传材料</Label>
               <div className="flex items-center justify-center w-full">
                 <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer bg-muted hover:bg-muted/80">
                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
                         <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
-                        <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                        <p className="text-xs text-muted-foreground">PDF, DOCX, etc. (MAX. 10MB)</p>
+                        <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">点击上传</span>或拖放文件</p>
+                        <p className="text-xs text-muted-foreground">PDF, DOCX等 (最大 10MB)</p>
                     </div>
                     <Input id="dropzone-file" type="file" className="hidden" />
                 </label>
@@ -62,23 +62,23 @@ export default function VisitsPage() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button className="w-full">Log Visit</Button>
+            <Button className="w-full">记录访问</Button>
           </CardFooter>
         </Card>
       </div>
       <div className="lg:col-span-2">
         <Card>
           <CardHeader>
-            <CardTitle>Past Visits</CardTitle>
+            <CardTitle>过往访问</CardTitle>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead><User className="inline-block h-4 w-4 mr-1" /> Doctor</TableHead>
-                  <TableHead><CalendarIcon className="inline-block h-4 w-4 mr-1" /> Date</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+                  <TableHead><User className="inline-block h-4 w-4 mr-1" /> 医生</TableHead>
+                  <TableHead><CalendarIcon className="inline-block h-4 w-4 mr-1" /> 日期</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead className="text-right">操作</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -93,11 +93,11 @@ export default function VisitsPage() {
                     <TableCell className="text-right">
                       <Button variant="ghost" size="icon">
                         <FileDown className="h-4 w-4" />
-                        <span className="sr-only">Download Material</span>
+                        <span className="sr-only">下载材料</span>
                       </Button>
                       <Button variant="ghost" size="icon">
                         <MoreVertical className="h-4 w-4" />
-                        <span className="sr-only">More</span>
+                        <span className="sr-only">更多</span>
                       </Button>
                     </TableCell>
                   </TableRow>

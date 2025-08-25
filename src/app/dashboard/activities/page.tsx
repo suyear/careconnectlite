@@ -10,9 +10,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PlusCircle, MoreHorizontal, Video, Users } from "lucide-react";
 
 const activities = [
-  { title: "Online Lecture: New Cardiology Treatments", type: "Online Lecture", date: "2023-10-26", scope: "All Doctors", creator: "Admin" },
-  { title: "In-Hospital Workshop: Surgical Techniques", type: "Offline Activity", date: "2023-10-28", scope: "City Hospital", creator: "Sales Assistant" },
-  { title: "Patient Education Seminar", type: "Online Classroom", date: "2023-11-05", scope: "Dr. Smith's Patients", creator: "Dr. Smith" },
+  { title: "在线讲座：心脏病学新疗法", type: "在线讲座", date: "2023-10-26", scope: "所有医生", creator: "管理员" },
+  { title: "院内研讨会：外科技术", type: "线下活动", date: "2023-10-28", scope: "市医院", creator: "销售助理" },
+  { title: "患者教育研讨会", type: "在线课堂", date: "2023-11-05", scope: "史密斯医生的患者", creator: "史密斯医生" },
 ];
 
 function ActivityCard({ activity }: { activity: typeof activities[0] }) {
@@ -20,17 +20,17 @@ function ActivityCard({ activity }: { activity: typeof activities[0] }) {
     <Card className="hover:shadow-md transition-shadow">
       <CardHeader>
         <CardTitle>{activity.title}</CardTitle>
-        <CardDescription>Created by {activity.creator}</CardDescription>
+        <CardDescription>由 {activity.creator} 创建</CardDescription>
       </CardHeader>
       <CardContent className="flex items-center justify-between text-sm text-muted-foreground">
         <div className="flex items-center gap-2">
-            {activity.type.includes('Online') ? <Video className="h-4 w-4" /> : <Users className="h-4 w-4" />}
+            {activity.type.includes('在线') ? <Video className="h-4 w-4" /> : <Users className="h-4 w-4" />}
             <span>{activity.type}</span>
         </div>
         <span>{activity.date}</span>
       </CardContent>
       <CardFooter className="flex justify-between items-center">
-        <span className="text-sm">Scope: {activity.scope}</span>
+        <span className="text-sm">范围: {activity.scope}</span>
         <Button variant="ghost" size="icon">
           <MoreHorizontal className="h-4 w-4" />
         </Button>
@@ -44,9 +44,9 @@ export default function ActivitiesPage() {
     <Tabs defaultValue="all">
       <div className="flex justify-between items-center">
         <TabsList>
-          <TabsTrigger value="all">All Activities</TabsTrigger>
+          <TabsTrigger value="all">所有活动</TabsTrigger>
           <TabsTrigger value="create">
-            <PlusCircle className="mr-2 h-4 w-4" /> Create New
+            <PlusCircle className="mr-2 h-4 w-4" /> 创建新的
           </TabsTrigger>
         </TabsList>
       </div>
@@ -58,50 +58,50 @@ export default function ActivitiesPage() {
       <TabsContent value="create" className="mt-4">
         <Card>
           <CardHeader>
-            <CardTitle>Create a New Activity</CardTitle>
-            <CardDescription>Fill in the details to schedule a new activity.</CardDescription>
+            <CardTitle>创建新活动</CardTitle>
+            <CardDescription>填写详细信息以安排新活动。</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="title">Activity Title</Label>
-                <Input id="title" placeholder="e.g., Online Lecture" />
+                <Label htmlFor="title">活动标题</Label>
+                <Input id="title" placeholder="例如：在线讲座" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="type">Activity Type</Label>
+                <Label htmlFor="type">活动类型</Label>
                 <Select>
                   <SelectTrigger id="type">
-                    <SelectValue placeholder="Select type" />
+                    <SelectValue placeholder="选择类型" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="online-lecture">Online Lecture</SelectItem>
-                    <SelectItem value="online-classroom">Online Classroom</SelectItem>
-                    <SelectItem value="offline-activity">Offline Activity (In-hospital)</SelectItem>
+                    <SelectItem value="online-lecture">在线讲座</SelectItem>
+                    <SelectItem value="online-classroom">在线课堂</SelectItem>
+                    <SelectItem value="offline-activity">线下活动（院内）</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="scope">Activity Scope</Label>
+              <Label htmlFor="scope">活动范围</Label>
               <Select>
                 <SelectTrigger id="scope">
-                  <SelectValue placeholder="Select scope (hospitals, doctors, etc.)" />
+                  <SelectValue placeholder="选择范围（医院、医生等）" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all-hospitals">All Hospitals</SelectItem>
-                  <SelectItem value="city-hospital">City Hospital</SelectItem>
-                  <SelectItem value="all-doctors">All Doctors</SelectItem>
-                  <SelectItem value="dr-smith">Dr. Smith</SelectItem>
+                  <SelectItem value="all-hospitals">所有医院</SelectItem>
+                  <SelectItem value="city-hospital">市医院</SelectItem>
+                  <SelectItem value="all-doctors">所有医生</SelectItem>
+                  <SelectItem value="dr-smith">史密斯医生</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="description">Description</Label>
-              <Textarea id="description" placeholder="Provide a brief description of the activity." />
+              <Label htmlFor="description">描述</Label>
+              <Textarea id="description" placeholder="提供活动的简要描述。" />
             </div>
           </CardContent>
           <CardFooter>
-            <Button>Create Activity</Button>
+            <Button>创建活动</Button>
           </CardFooter>
         </Card>
       </TabsContent>
